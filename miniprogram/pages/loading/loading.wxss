@@ -1,0 +1,164 @@
+/* 莫兰迪极简风 · 分析页 */
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #ebf0f2;
+}
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120rpx);
+  pointer-events: none;
+}
+
+.glow-a {
+  top: -180rpx;
+  left: -140rpx;
+  width: 420rpx;
+  height: 420rpx;
+  background: rgba(181, 161, 195, 0.2);
+}
+
+.glow-b {
+  right: -200rpx;
+  bottom: -120rpx;
+  width: 460rpx;
+  height: 460rpx;
+  background: rgba(132, 165, 157, 0.18);
+}
+
+.content {
+  position: relative;
+  min-height: 100vh;
+  padding: 180rpx 60rpx 80rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ------------------------------ 呼吸动效 ------------------------------ */
+
+.visual {
+  position: relative;
+  width: 300rpx;
+  height: 300rpx;
+}
+
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160rpx;
+  height: 160rpx;
+  margin-left: -80rpx;
+  margin-top: -80rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(132, 165, 157, 0.45);
+  opacity: 0;
+  animation: ripple 2.8s ease-out infinite;
+}
+
+.ring-2 {
+  animation-delay: 0.9s;
+}
+
+.ring-3 {
+  animation-delay: 1.8s;
+}
+
+@keyframes ripple {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+.core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 128rpx;
+  height: 128rpx;
+  margin-left: -64rpx;
+  margin-top: -64rpx;
+  border-radius: 50%;
+  background: #2a4b46;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(42, 75, 70, 0);
+  }
+  50% {
+    box-shadow: 0 0 32rpx rgba(42, 75, 70, 0.18);
+  }
+}
+
+.note {
+  font-size: 50rpx;
+  color: #f4f8f7;
+}
+
+/* ------------------------------ 文案 ------------------------------ */
+
+.playlist {
+  max-width: 100%;
+  margin-top: 72rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.count {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: #9aa5ad;
+}
+
+.message {
+  min-height: 96rpx;
+  margin-top: 64rpx;
+  font-size: 33rpx;
+  line-height: 1.5;
+  color: #4a5c66;
+  letter-spacing: 1rpx;
+}
+
+.progress {
+  width: 520rpx;
+  height: 12rpx;
+  margin-top: 20rpx;
+  border-radius: 999rpx;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: #84a59d;
+  transition: width 0.8s ease;
+}
+
+.hint {
+  margin-top: 220rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #b3bdc3;
+}

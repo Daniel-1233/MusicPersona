@@ -1,0 +1,438 @@
+/* 莫兰迪极简风 · 结果页 */
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  padding: 40rpx 36rpx 80rpx;
+  overflow: hidden;
+  background: #ebf0f2;
+}
+
+/* 极轻的柔光，保留呼吸感 */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120rpx);
+  pointer-events: none;
+}
+
+.glow-a {
+  top: -180rpx;
+  right: -140rpx;
+  width: 420rpx;
+  height: 420rpx;
+  background: rgba(181, 161, 195, 0.18);
+}
+
+.glow-b {
+  bottom: 40rpx;
+  left: -200rpx;
+  width: 460rpx;
+  height: 460rpx;
+  background: rgba(132, 165, 157, 0.16);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ------------------------------ 头部卡片 ------------------------------ */
+
+.hero-card {
+  padding: 36rpx 32rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.03);
+}
+
+.playlist {
+  display: flex;
+  align-items: center;
+  margin-bottom: 36rpx;
+}
+
+.cover {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 20rpx;
+  background: #eef2f4;
+}
+
+.cover-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #a9b7bd;
+  background: #e8eef0;
+}
+
+.playlist-meta {
+  flex: 1;
+  margin-left: 20rpx;
+  overflow: hidden;
+}
+
+.playlist-name {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playlist-sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #9aa5ad;
+}
+
+.type-label {
+  font-size: 22rpx;
+  letter-spacing: 4rpx;
+  color: #9aa5ad;
+}
+
+/* MBTI 与人设插画并排 */
+.hero-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.hero-info {
+  flex: 1;
+  min-width: 0;
+  padding-right: 20rpx;
+}
+
+.persona-figure {
+  position: relative;
+  flex-shrink: 0;
+  width: 216rpx;
+  height: 216rpx;
+  padding: 12rpx;
+  box-sizing: border-box;
+  border-radius: 24rpx;
+  background: #ffffff;
+  border: 1rpx solid #f1f5f6;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.03);
+}
+
+.persona-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.persona-figure-fallback {
+  position: absolute;
+  left: 12rpx;
+  top: 12rpx;
+  right: 12rpx;
+  bottom: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  color: #b3bdc3;
+  background: #f7fafa;
+  border-radius: 16rpx;
+}
+
+.mbti {
+  margin-top: 10rpx;
+  font-size: 104rpx;
+  font-weight: 800;
+  letter-spacing: 4rpx;
+  line-height: 1.15;
+  color: #2c3e50;
+}
+
+.persona-title {
+  margin-top: 12rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #4a5c66;
+}
+
+/* ------------------------------ 内容区块 ------------------------------ */
+
+.section {
+  margin-top: 24rpx;
+  padding: 34rpx 30rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.03);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.section-label {
+  font-size: 23rpx;
+  letter-spacing: 3rpx;
+  color: #8d9aa2;
+}
+
+.section-note {
+  font-size: 21rpx;
+  color: #b3bdc3;
+}
+
+.summary {
+  margin-top: 18rpx;
+  font-size: 27rpx;
+  line-height: 1.6;
+  color: #6b7280;
+}
+
+/* ------------------------------ 维度进度条 ------------------------------ */
+
+.dim {
+  margin-top: 32rpx;
+}
+
+.dim-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.dim-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #3f5058;
+}
+
+.dim-score {
+  font-size: 25rpx;
+  font-weight: 700;
+  color: #7d9a94;
+}
+
+.dim-track {
+  height: 12rpx;
+  margin-top: 16rpx;
+  border-radius: 999rpx;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.dim-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: #84a59d;
+  transition: width 0.6s ease;
+}
+
+.dim-desc {
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #9aa5ad;
+}
+
+/* ------------------------------ 金句 ------------------------------ */
+
+.quote {
+  position: relative;
+  margin-top: 24rpx;
+  padding: 36rpx 34rpx 36rpx 66rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.03);
+}
+
+.quote-mark {
+  position: absolute;
+  left: 24rpx;
+  top: 18rpx;
+  font-size: 64rpx;
+  line-height: 1;
+  color: #cdd8dc;
+}
+
+.quote-text {
+  display: block;
+  font-size: 27rpx;
+  line-height: 1.7;
+  color: #4a5c66;
+}
+
+/* ------------------------------ 按钮 ------------------------------ */
+
+.poster-btn {
+  margin-top: 44rpx;
+  height: 100rpx;
+  line-height: 100rpx;
+  text-align: center;
+  border-radius: 20rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  color: #f4f8f7;
+  background: #2a4b46;
+}
+
+.again {
+  margin-top: 28rpx;
+  font-size: 24rpx;
+  color: #93a0a7;
+  text-align: center;
+}
+
+.footer {
+  margin-top: 52rpx;
+  font-size: 21rpx;
+  color: #b3bdc3;
+  text-align: center;
+}
+
+/* ------------------------------ 海报遮罩 ------------------------------ */
+
+.poster-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  background: rgba(44, 62, 80, 0.45);
+}
+
+.poster-panel {
+  width: 100%;
+  max-width: 660rpx;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 24rpx 80rpx rgba(44, 62, 80, 0.16);
+}
+
+.poster-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4rpx 8rpx 20rpx;
+}
+
+.poster-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.poster-close {
+  padding: 4rpx 12rpx;
+  font-size: 30rpx;
+  line-height: 1;
+  color: #9aa5ad;
+}
+
+.canvas-wrap {
+  position: relative;
+  width: 600rpx;
+  height: 800rpx;
+  margin: 0 auto;
+  border-radius: 20rpx;
+  overflow: hidden;
+  background: #f5f8f9;
+}
+
+.poster-canvas {
+  width: 600rpx;
+  height: 800rpx;
+}
+
+.canvas-loading {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #93a0a7;
+  background: #f5f8f9;
+}
+
+.poster-actions {
+  display: flex;
+  margin-top: 24rpx;
+}
+
+.poster-action {
+  flex: 1;
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0;
+  border-radius: 18rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.poster-action::after {
+  border: none;
+}
+
+.ghost {
+  margin-right: 18rpx;
+  color: #6b7280;
+  background: #eef2f4;
+}
+
+.primary {
+  color: #f4f8f7;
+  background: #2a4b46;
+}
+
+.is-disabled {
+  opacity: 0.4;
+}
+
+/* ------------------------------ 空状态 ------------------------------ */
+
+.empty {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx;
+  background: #ebf0f2;
+}
+
+.empty-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.empty-sub {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #8d9aa2;
+  text-align: center;
+}
+
+.empty-btn {
+  margin-top: 48rpx;
+  padding: 20rpx 60rpx;
+  border-radius: 18rpx;
+  font-size: 26rpx;
+  color: #f4f8f7;
+  background: #2a4b46;
+}

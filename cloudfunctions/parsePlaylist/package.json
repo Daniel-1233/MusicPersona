@@ -1,0 +1,10 @@
+{
+  "name": "parsePlaylist",
+  "version": "1.0.0",
+  "description": "解析各音乐平台歌单分享链接，输出标准化歌曲列表",
+  "main": "index.js",
+  "dependencies": {
+    "node-fetch": "^2.7.0",
+    "wx-server-sdk": "~2.6.3"
+  }
+}

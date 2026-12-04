@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="glow glow-a"></view>
+  <view class="glow glow-b"></view>
+
+  <view class="content">
+    <view class="visual">
+      <view class="ring ring-1"></view>
+      <view class="ring ring-2"></view>
+      <view class="ring ring-3"></view>
+      <view class="core">
+        <text class="note">♪</text>
+      </view>
+    </view>
+
+    <view class="playlist" wx:if="{{playlistTitle}}">{{playlistTitle}}</view>
+    <view class="count">共 {{songCount}} 首歌，正在被温柔读取</view>
+
+    <view class="message">{{message}}</view>
+
+    <view class="progress">
+      <view class="progress-fill" style="width: {{progress}}%"></view>
+    </view>
+
+    <view class="hint">只分析歌单本身，不会公开你的听歌记录</view>
+  </view>
+</view>

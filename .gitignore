@@ -1,0 +1,6 @@
+node_modules/
+project.private.config.json
+miniprogram_npm/
+.idea/
+.DS_Store
+*.log

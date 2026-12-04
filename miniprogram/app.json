@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/loading/loading",
+    "pages/result/result"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#EBF0F2",
+    "navigationBarTitleText": "歌单人格",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#EBF0F2"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

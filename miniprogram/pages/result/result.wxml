@@ -1,0 +1,100 @@
+<view class="page" wx:if="{{persona}}">
+  <view class="glow glow-a"></view>
+  <view class="glow glow-b"></view>
+
+  <view class="content">
+    <view class="hero-card">
+      <view class="playlist" wx:if="{{playlistTitle}}">
+        <image class="cover" wx:if="{{coverUrl}}" src="{{coverUrl}}" mode="aspectFill" />
+        <view class="cover cover-fallback" wx:else>♪</view>
+        <view class="playlist-meta">
+          <view class="playlist-name">{{playlistTitle}}</view>
+          <view class="playlist-sub">共 {{songCount}} 首歌{{platformName ? ' · ' + platformName : ''}}</view>
+        </view>
+      </view>
+
+      <view class="hero-main">
+        <view class="hero-info">
+          <view class="type-label">你的音乐人格类型</view>
+          <view class="mbti">{{persona.mbti}}</view>
+          <view class="persona-title">{{persona.personaTitle}}</view>
+        </view>
+
+        <view class="persona-figure">
+          <image
+            class="persona-img"
+            src="{{personaImage}}"
+            mode="aspectFit"
+            binderror="imgError"
+          ></image>
+          <view class="persona-figure-fallback" wx:if="{{imageFailed}}">插画加载失败</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-label">画像摘要</view>
+      <view class="summary">{{persona.summary}}</view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <text class="section-label">四个音乐维度</text>
+        <text class="section-note">0 - 100</text>
+      </view>
+
+      <view class="dim" wx:for="{{dimensions}}" wx:key="name">
+        <view class="dim-head">
+          <text class="dim-name">{{item.name}}</text>
+          <text class="dim-score">{{item.score}}</text>
+        </view>
+        <view class="dim-track">
+          <view class="dim-fill" style="width: {{item.score}}%"></view>
+        </view>
+        <view class="dim-desc">{{item.description}}</view>
+      </view>
+    </view>
+
+    <view class="quote">
+      <text class="quote-mark">“</text>
+      <text class="quote-text">{{persona.goldenLine}}</text>
+    </view>
+
+    <view class="poster-btn" bindtap="openPoster">生成分享海报</view>
+    <view class="again" bindtap="backHome">重新测一个歌单</view>
+
+    <view class="footer">仅供娱乐 · 结果不构成任何专业判断</view>
+  </view>
+
+  <view class="poster-mask" wx:if="{{showPoster}}" catchtouchmove="noop" bindtap="closePoster">
+    <view class="poster-panel" catchtap="noop">
+      <view class="poster-head">
+        <text class="poster-title">分享海报</text>
+        <text class="poster-close" catchtap="closePoster">✕</text>
+      </view>
+
+      <view class="canvas-wrap">
+        <canvas type="2d" id="posterCanvas" class="poster-canvas"></canvas>
+        <view class="canvas-loading" wx:if="{{!posterReady}}">正在生成海报…</view>
+      </view>
+
+      <view class="poster-actions">
+        <button class="poster-action ghost" bindtap="closePoster">取消</button>
+        <button
+          class="poster-action primary {{posterReady ? '' : 'is-disabled'}}"
+          loading="{{saving}}"
+          disabled="{{saving || !posterReady}}"
+          bindtap="savePoster"
+        >
+          {{saving ? '保存中…' : '保存到相册'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="empty" wx:else>
+  <view class="empty-title">还没有分析结果</view>
+  <view class="empty-sub">先粘贴一个歌单链接，测测你的音乐人格</view>
+  <view class="empty-btn" bindtap="backHome">去测一个歌单</view>
+</view>
