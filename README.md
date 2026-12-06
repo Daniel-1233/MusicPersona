@@ -2,12 +2,13 @@
 
 > “你循环的那些歌，也许比你先读懂自己。”
 
+![Platform](https://img.shields.io/badge/Platform-WeChat_Mini_Program-4A4A4A?style=flat-square&logo=wechat&logoColor=white) ![Backend](https://img.shields.io/badge/Backend-CloudBase-5B7DB1?style=flat-square&logo=cloud&logoColor=white) ![LLM](https://img.shields.io/badge/LLM-Qwen_72B-84A59D?style=flat-square&logo=openai&logoColor=white) ![License](https://img.shields.io/badge/License-MIT-84A59D?style=flat-square) ![Status](https://img.shields.io/badge/Status-Online_Success-84A59D?style=flat-square)
+
 **MusicPersona** 是一款基于微信小程序与 AI 大语言模型（LLM）的音乐性格测试工具。用户只需粘贴公开分享的歌单链接，系统即可自动抓取曲风、流派与高频词汇，生成极具深度的“音乐人格画像”（包含 MBTI、专属乐器头衔、四维分析），并支持 Canvas 渲染专属分享海报。
 
 _(注：本项目目前已在微信正式上线，搜索 **「歌单人格」** 即可体验)_
 
-## 核心特性
-
+## 核心特征
 -  **多平台解析**：利用 Adapter 模式，支持解析网易云、QQ音乐等主流平台的公开歌单链接。
     
 -  **大模型深度分析**：接入国产大模型（Qwen-72B），精准提取音乐特征，并由纯代码逻辑强制推导 16 型 MBTI。
